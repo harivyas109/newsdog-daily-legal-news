@@ -108,5 +108,40 @@ card.style.display=(category==="All"||card.dataset.cat===category)&&card.innerTe
 });
 }
 </script>
+<script>
+fetch("news.json")
+  .then(response => response.json())
+  .then(data => {
+    const grid = document.getElementById("news");
+    grid.innerHTML = "";
+
+    (data.articles || []).forEach(item => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.dataset.cat = item.category || "Courts";
+
+      const small = document.createElement("small");
+      small.textContent = item.category || "Legal News";
+
+      const heading = document.createElement("h3");
+      heading.textContent = item.title;
+
+      const description = document.createElement("p");
+      description.textContent = item.description || "";
+
+      const link = document.createElement("a");
+      link.href = item.link;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Read original news →";
+
+      card.append(small, heading, description, link);
+      grid.appendChild(card);
+    });
+
+    filterNews();
+  })
+  .catch(error => console.log("News loading error:", error));
+</script>
 </body>
 </html>
